@@ -3,7 +3,6 @@ from dataclasses import dataclass, field
 from django.conf import settings
 from django.template import Library
 from django.templatetags.static import static
-from django.utils.safestring import mark_safe
 
 from django_vite_tags import load_manifest
 
@@ -96,13 +95,13 @@ def walk_manifest(manifest, entry_point):
 
 @register.inclusion_tag("django_vite_tags/vite.html")
 def vite(entry_point):
-    if hasattr(settings, "DJANGO_VITE_SERVER_URL"):
+    entry_point = entry_point.lstrip("/")
+    if server_url := getattr(settings, "DJANGO_VITE_SERVER_URL", None):
+        server_url = server_url.rstrip("/")
         result = DjangoViteManifestContext(
             js_files=[
-                mark_safe(f"{settings.DJANGO_VITE_SERVER_URL.strip('/')}/@vite/client"),
-                mark_safe(
-                    f"{settings.DJANGO_VITE_SERVER_URL.strip('/')}/{entry_point}"
-                ),
+                f"{server_url}/@vite/client",
+                f"{server_url}/{entry_point}",
             ]
         )
     else:

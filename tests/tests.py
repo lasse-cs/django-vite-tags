@@ -42,6 +42,20 @@ class TestDjangoViteTags(SimpleTestCase):
             """,
         )
 
+    @override_settings(DJANGO_VITE_SERVER_URL=None)
+    def test_falls_back_to_manifest_when_server_url_falsey(self):
+        template = Template("{% load vite_tags %}{% vite 'views/foo.js' %}")
+        result = template.render(Context({}))
+        self.assertHTMLEqual(
+            result,
+            """
+            <link rel="stylesheet" href="assets/foo-5UjPuW-k.css" />
+            <link rel="stylesheet" href="assets/shared-ChJ_j-JJ.css" />
+            <script type="module" src="assets/foo-BRBmoGS9.js"></script>
+            <link rel="modulepreload" href="assets/shared-B7PI925R.js" />
+            """,
+        )
+
     def test_raises_exception_for_unexpected_entrypoint(self):
         template = Template("{% load vite_tags %}{% vite 'main.js' %}")
         with self.assertRaises(DjangoViteManifestError):
