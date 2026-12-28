@@ -1,6 +1,6 @@
 [project]
 name = "django-vite-tags"
-version = "0.3.1"
+version = "0.4.0"
 description = "Template tags for using Vite"
 readme = "README.md"
 authors = [
