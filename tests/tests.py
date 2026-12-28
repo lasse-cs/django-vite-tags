@@ -43,6 +43,18 @@ class TestDjangoViteTags(SimpleTestCase):
             """,
         )
 
+    def test_adds_expected_tags_for_qux_mjs(self):
+        template = Template("{% load vite_tags %}{% vite 'views/qux.mjs' %}")
+        result = template.render(Context({}))
+        self.assertHTMLEqual(
+            result,
+            """
+            <link rel="stylesheet" href="assets/shared-ChJ_j-JJ.css" />
+            <script type="module" src="assets/qux-3nT7kLmP.mjs"></script>
+            <link rel="modulepreload" href="assets/shared-B7PI925R.js" />
+            """,
+        )
+
     @override_settings(DJANGO_VITE_SERVER_URL="http://localhost:5173")
     def test_adds_expected_tags_when_vite_server_set(self):
         template = Template("{% load vite_tags %}{% vite 'main.js' %}")

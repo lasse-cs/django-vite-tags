@@ -27,6 +27,14 @@ class DjangoViteManifestWalkState:
     modulepreloads: set[str] = field(default_factory=set)
 
 
+def is_css_file(file):
+    return file.endswith(".css")
+
+
+def is_js_file(file):
+    return file.endswith((".js", ".mjs"))
+
+
 def append_static_file(target_list, seen_set, file_path):
     if file_path in seen_set:
         return
@@ -76,14 +84,14 @@ def walk_manifest(manifest, entry_point):
             append_static_file(context.css_files, state.css_files, css_file)
 
     referenced_file = entry["file"]
-    if referenced_file.endswith(".css"):
+    if is_css_file(referenced_file):
         append_static_file(context.css_files, state.css_files, referenced_file)
-    elif referenced_file.endswith(".js"):
+    elif is_js_file(referenced_file):
         append_static_file(context.js_files, state.js_files, referenced_file)
 
     for imported_entry in imported_entries:
         referenced_file = imported_entry["file"]
-        if referenced_file.endswith(".js"):
+        if is_js_file(referenced_file):
             append_static_file(
                 context.modulepreloads,
                 state.modulepreloads,

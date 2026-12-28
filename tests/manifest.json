@@ -33,5 +33,12 @@
         "isEntry": true,
         "imports": ["_shared-B7PI925R.js"],
         "css": ["assets/foo-5UjPuW-k.css"]
+    },
+    "views/qux.mjs": {
+        "file": "assets/qux-3nT7kLmP.mjs",
+        "name": "qux",
+        "src": "views/qux.mjs",
+        "isEntry": true,
+        "imports": ["_shared-B7PI925R.js"]
     }
 }
